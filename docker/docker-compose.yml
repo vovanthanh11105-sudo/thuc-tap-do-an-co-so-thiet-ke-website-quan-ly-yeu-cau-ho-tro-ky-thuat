@@ -1,0 +1,67 @@
+name: tvu-it-helpdesk
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: tvu_helpdesk_mysql
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: it_helpdesk_db
+      LANG: C.UTF-8
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "${MYSQL_PORT:-3307}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ../scr/database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ../scr/database/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--protocol=TCP", "-prootpassword"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    container_name: tvu_helpdesk_backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      DB_CLIENT: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: rootpassword
+      DB_NAME: it_helpdesk_db
+      JWT_SECRET: tvu_it_helpdesk_secret_key_2026
+    ports:
+      - "${BACKEND_PORT:-3001}:3000"
+    volumes:
+      - backend_uploads:/app/uploads
+      - backend_backups:/app/backups
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    container_name: tvu_helpdesk_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-4200}:80"
+
+volumes:
+  mysql_data:
+  backend_uploads:
+  backend_backups:
