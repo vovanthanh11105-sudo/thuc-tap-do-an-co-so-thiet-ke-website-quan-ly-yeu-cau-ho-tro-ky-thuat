@@ -5,15 +5,15 @@ Repository thực hiện **Thực tập Đồ án Cơ sở ngành** – Khoa Cô
 ---
 
 ## 1. Thông tin tác giả & liên lạc
-*(Điền thông tin cá nhân của bạn vào các khung `[...]` trước khi nộp)*
+VÕ VĂN THÀNH
 
 * **Tên đề tài:** Thiết kế Website quản lý yêu cầu hỗ trợ kỹ thuật
-* **Sinh viên thực hiện:** `[Họ và tên sinh viên]`
-* **MSSV:** `[Mã số sinh viên]`
-* **Lớp:** `[Mã lớp]`
+* **Sinh viên thực hiện:** `[VÕ VĂN THÀNH]`
+* **MSSV:** `[170123821]`
+* **Lớp:** `[DX23TT80161]`
 * **Giảng viên hướng dẫn:** ThS. Nguyễn Nhứt Lam
-* **Email liên hệ:** `[email@st.tvu.edu.vn]`
-* **Số điện thoại:** `[0xxx.xxx.xxx]`
+* **Email liên hệ:** `[vovanthanh11105@gmail.com]`
+* **Số điện thoại:** `[0966127060]`
 * **GitHub Repository:** `https://github.com/[tai-khoan]/csn-[malop]-[hotenkhongdau]-hotrokythuat`
 
 > * Hướng dẫn cài đặt & sao lưu/phục hồi chi tiết: **[setup/HUONG_DAN_CAI_DAT.md](setup/HUONG_DAN_CAI_DAT.md)**
